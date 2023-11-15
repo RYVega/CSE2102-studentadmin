@@ -23,8 +23,6 @@ The application is built using the following technologies:
 - **Frontend**: Vue.js for the web application interface
 - **Backend**: Python3 with a REST API and a microservice architecture
 - **Cloud Infrastructure**: Implemented on the AWS cloud platform
-
-    ```
   
 For any questions or inquiries regarding this project, feel free to contact:
 
