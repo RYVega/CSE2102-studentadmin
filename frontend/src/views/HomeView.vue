@@ -23,7 +23,7 @@ import { useRouter } from 'vue-router';
 const router = useRouter();
 
 function handleSubmit() {
-  router.push('/classes');
+  router.push('/Husky37');
 }
 </script>
 
@@ -60,7 +60,7 @@ function handleSubmit() {
   bottom: 20;
   left: 0;
   width: 100%;
-  height: 200px; 
+  height: 220px; 
   background-color: #003366; 
 }
 .gray-box-content {
@@ -69,7 +69,7 @@ function handleSubmit() {
   font-weight: bold;
   text-align: left;
   margin-left: 85px;
-  line-height: 27px; 
+  line-height: 25px; 
 }
 .gray-box-content img {
   max-width: 150px; /* Set the maximum width for the image */

@@ -2,7 +2,7 @@
   <header class="site-header">
     <img src="../assets/h37-logo.png" alt="Husky37 Logo" class="header-logo" />
     <nav class="nav">
-      <RouterLink to="/" class="nav-link">
+      <RouterLink to="/Husky37" class="nav-link">
         <div class="nav-item">
           <img src="../assets/home-icon.png" alt="Home" class="nav-icon" />
           <span>Home</span>

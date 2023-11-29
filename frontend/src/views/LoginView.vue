@@ -4,11 +4,11 @@
             <form name="login-form" @submit.prevent="handleSubmit">
             <div class="mb-3">
                 <label for="username">NetID: </label>
-                <input id="username" type="text" />
+                <input id="username" v-model="netID" type="text" />
             </div>
             <div class="mb-3">
                 <label for="password">Password: </label>
-                <input id="password" type="password" />
+                <input id="password" v-model="password" type="password" />
             </div>
             <button class="btn btn-outline-dark" type="submit">
                 Login
@@ -23,19 +23,26 @@
 import { useRouter } from 'vue-router';
 
 const router = useRouter();
+let netID = '';
+let password = '';
 
 function handleSubmit() {
-    router.push('/')
+  const constantNetID = 'ABC12345';
+  const constantPassword = '123456';
 
+  if (netID === constantNetID && password === constantPassword) {
+    router.push('/Husky37');
+  } else {
+    console.error('Authentication failed. Incorrect NetID or password.');
+  }
 }
-
 </script>
 
 
 
 <style scoped>
 .login-page {
-  height: 100vh; /* Cover the full viewport height */
+  height: 100vh; 
   background-image: url('../assets/foggystorrs.jpeg');
   background-size: cover;
   background-position: center;
@@ -43,11 +50,11 @@ function handleSubmit() {
 }
 
 .login-container {
-  background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent white background for the form container */
+  background-color: rgba(255, 255, 255, 0.8); 
   padding: 50px;
-  border-radius: 5px; /* Optional: rounded corners */
-  max-width: 400px; /* Optional: limit the form's width */
-  margin: 0 auto; /* Optional: center the form horizontally */
+  border-radius: 5px; 
+  max-width: 400px; 
+  margin: 0 auto; 
   
 }
 

@@ -9,9 +9,18 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
+      path: "/login",
+      name: "Login",
+      component: LoginView,
+    },
+    {
       path: "/",
+      redirect: "/login", // Redirect to the login page by default
+    },
+    {
+      path: "/Husky37",
       name: "Husky37",
-      component: HomeView,
+      component: () => import('../views/HomeView.vue'),
     },
 
     {
@@ -32,11 +41,6 @@ const router = createRouter({
       component: ProfileView,
     },
 
-    {
-      path: "/login",
-      name: "Login",
-      component: LoginView,
-    }
   ],
 });
 
