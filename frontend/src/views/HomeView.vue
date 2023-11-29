@@ -4,16 +4,6 @@
     <p><br><br>Welcome to the new student admin. Here you will be able to register for classes,
       </p>
       <p>Feel free to explore the different features and functionalities of the student admin.</p>
-    <gray-box>
-      <div class="gray-box-content">
-        Technology Support: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-        © 2023 University of Connecticut<br>
-        Luke.pepin@uconn.edu<br>
-        Kevin.sarango@uconn.edu<br>
-        Richard.vega@uconn.edu <br>
-        <img src="../assets/UConn_Words.png" alt="UConn Words">
-      </div>
-    </gray-box>   
   </main>
 </template>
 
@@ -28,7 +18,6 @@ function handleSubmit() {
 </script>
 
 <style scoped>
-
 .home {
   height: 100vh; /* Cover the full viewport height */
   background-image: url('../assets/UConnHome.png');
@@ -63,19 +52,4 @@ function handleSubmit() {
   height: 220px; 
   background-color: #000E2F; 
 }
-.gray-box-content {
-  color: rgb(255, 255, 255); 
-  font-size: 15px; 
-  font-weight: bold;
-  text-align: left;
-  margin-left: 85px;
-  line-height: 25px; 
-}
-.gray-box-content img {
-  max-width: 150px; /* Set the maximum width for the image */
-  max-height: 150px; /* Set the maximum height for the image */
-  margin-left: 545px; /* Center the image horizontally */
-  display: inline-block; /* Remove any inline spacing */
-}
-
 </style>
