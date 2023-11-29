@@ -25,10 +25,16 @@ import { useRouter } from 'vue-router';
 const router = useRouter();
 
 function handleSubmit() {
-    router.push('/')
+    // Perform authentication logic here
 
+    // For demonstration purposes, let's assume successful login
+    const isAuthenticated = true;
+
+    if (isAuthenticated) {
+        // Redirect to the home page after successful login
+        router.push('/Husky37');
+    }
 }
-
 </script>
 
 
