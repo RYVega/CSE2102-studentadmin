@@ -1,7 +1,7 @@
 <template>
   <main class="home">
-    <h2>Hello Students!</h2>
-    <p><br><br>Welcome to the new student admin. Here you will be able to register for classes,
+    <h2 style="font-size: 36px; font-family: Arial, sans-serif;">Hello Students!</h2>
+    <p style="font-size: 18px; margin-bottom: 2rem;"><br><br>Welcome to the new student admin. Here you will be able to register for classes,
       view them in your schedule, as well as update your profile will all of your relevant information.
     </p>
     <gray-box>
@@ -61,7 +61,7 @@ function handleSubmit() {
   left: 0;
   width: 100%;
   height: 220px; 
-  background-color: #003366; 
+  background-color: #000E2F; 
 }
 .gray-box-content {
   color: rgb(255, 255, 255); 

@@ -1,6 +1,6 @@
 <template>
   <header class="site-header">
-    <img src="../assets/h37-logo.png" alt="Husky37 Logo" class="header-logo" />
+    <span class="header-logo" style="font-size: 3rem; font-family: 'Arial', sans-serif;">Husky37</span>
     <nav class="nav">
       <RouterLink to="/Husky37" class="nav-link">
         <div class="nav-item">
@@ -56,7 +56,7 @@ body, html {
 
 /* Header styles */
 .site-header {
-  background-color: #003366;
+  background-color: #000E2F;
   color: #fff;
   padding: 10px;
   width: 100%;
@@ -107,6 +107,6 @@ body, html {
 .nav-link:hover .nav-item {
   background-color: #5c5c5c;
   border-radius: 5px;
-  color: #003366;
+  color: #000E2F;
 }
 </style>
