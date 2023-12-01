@@ -148,6 +148,7 @@ def add_profile(event, context):
         TableName="Profiles",
         Item={
             'peoplesoftID': {'N': event["peoplesoftID"]},
+            'username': {'S': event["username"]},
             'courses': {'SS': event["courses"]},
             'email': {'S': event["email"]},
             'NetID': {'S': event["NetID"]},

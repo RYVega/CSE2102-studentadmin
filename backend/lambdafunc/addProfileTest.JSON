@@ -1,5 +1,6 @@
 {
     "operation": "add_profile",
+    "username": "Jake Ott",
     "peoplesoftID": "7654564",
     "courses": ["OPIM 2345", "CSE 2102"],
     "email": "jake.ott@uconn.edu",
