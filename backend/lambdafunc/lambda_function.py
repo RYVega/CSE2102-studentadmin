@@ -5,24 +5,35 @@ client = boto3.client('dynamodb')
 
 def lambda_handler(event, context):
     operation = event.get('operation')
-    if operation == 'add':
+    if operation == 'add_course':
         return add_course(event, context)
-    elif operation == 'query':
+    elif operation == 'query_course':
         return query_course(event, context)
-    elif operation == 'delete':
+    elif operation == 'delete_course':
         return delete_course(event, context)
-    elif operation == 'update':
+    elif operation == 'update_course':
         return update_course(event, context)
+    elif operation == 'add_student_course':
+        return add_student_course(event, context)
+    elif operation == 'delete_student_course':
+        return delete_student_course(event, context)
+    elif operation == 'add_profile':
+        return add_profile(event, context)
+    elif operation == 'delete_profile':
+        return delete_profile(event, context)
+    elif operation == 'update_profile':
+        return update_profile(event, context)
     else:
         return {
             'statusCode': 400,
             'body': 'Invalid operation'
         }
+#Checkmark
 
 def add_course(event, context):
     print(event)
     data = client.put_item(
-        TableName='Courses',
+        TableName="Courses",
         Item={
             'name': {'S': event["name"]},
             'description': {'S': event["description"]},
@@ -40,6 +51,7 @@ def add_course(event, context):
         },
     }
     return response
+#Checkmark
 
 def query_course(event, context):
     data = client.query(
@@ -58,6 +70,7 @@ def query_course(event, context):
         },
     }
     return response
+#Checkmark
 
 def delete_course(event, context):
     response = client.delete_item(
@@ -65,6 +78,7 @@ def delete_course(event, context):
         Key={'name': {'S': event["name"]}}
     )
     return response
+#Checkmark
 
 def update_course(event, context):
     response = client.update_item(
@@ -73,8 +87,99 @@ def update_course(event, context):
         AttributeUpdates={
             'description': {'S': event["description"]},
             'secdatetime': {'SS': event["secdatetime"]},
-            'students': {'NS': event["students"]},
-            'teachers': {'NS': event["teachers"]},
+            'teachers': {'NS': event["teachers"]}
+        }
+    )
+    return response
+#Checkmark
+
+def add_student_course(event, context):
+    data = client.update_item(
+        TableName='Courses',
+        Key={'name': {'S': event["name"]}},
+        UpdateExpression='ADD students :student',
+        ExpressionAttributeValues={':students': {'NS': event["peoplesoftID"]}}
+    )
+    response = client.update_item(
+        TableName='Profiles',
+        Key={'peoplesoftID': {'N': event["peoplesoftID"]}},
+        AttributeUpdates={
+            'courses': {'SS': event["name"]},
+        }
+    )
+    response = {
+        'statusCode': 200,
+        'body': 'successfully added new student!',
+        'headers': {
+            'Content-Type': 'application/json',
+            'Access-Control-Allow-Origin': '*'
+        },
+    }
+    return response
+
+
+def delete_student_course(event, context):
+    data = client.update_item(
+        TableName='Courses',
+        Key={'name': {'S': event["name"]}},
+        UpdateExpression='DELETE students :student',
+        ExpressionAttributeValues={':students': {'NS': event["peoplesoftID"]}}
+    )
+    response = client.update_item(
+        TableName='Profiles',
+        Key={'peoplesoftID': {'N': event["peoplesoftID"]}},
+        AttributeUpdates={
+            'courses': {'SS': {'Action': 'DELETE', 'Values': event["name"]}},
+        }
+    )
+    response = {
+        'statusCode': 200,
+        'body': 'successfully deleted student!',
+        'headers': {
+            'Content-Type': 'application/json',
+            'Access-Control-Allow-Origin': '*'
+        },
+    }
+    return response
+
+def add_profile(event, context):
+    print(event)
+    data = client.put_item(
+        TableName="Profiles",
+        Item={
+            'peoplesoftID': {'N': event["peoplesoftID"]},
+            'courses': {'SS': event["courses"]},
+            'email': {'S': event["email"]},
+            'NetID': {'S': event["NetID"]},
+            'password': {'S': event["password"]},
+            'permissions': {'N': event["permissions"]},
+
+        }
+    )
+    response = {
+        'statusCode': 200,
+        'body': 'successfully created item!',
+        'headers': {
+            'Content-Type': 'application/json',
+            'Access-Control-Allow-Origin': '*'
+        },
+    }
+    return response
+
+def delete_profile(event, context):
+    response = client.delete_item(
+        TableName='Profiles',
+        Key={'peoplesoftID': {'S': event["peoplesoftID"]}}
+    )
+    return response
+
+def update_profile(event, context):
+    response = client.update_item(
+        TableName='Profiles',
+        Key={'peoplesoftID': {'N': event["peoplesoftID"]}},
+        AttributeUpdates={
+            'password': {'S': event["password"]},
+            'permissions': {'N': event["permissions"]},
         }
     )
     return response

@@ -1,0 +1,9 @@
+{
+    "operation": "add_profile",
+    "peoplesoftID": "7654564",
+    "courses": ["OPIM 2345", "CSE 2102"],
+    "email": "jake.ott@uconn.edu",
+    "NetID": "jto20003",
+    "password": "password1",
+    "permissions": "1"
+}
