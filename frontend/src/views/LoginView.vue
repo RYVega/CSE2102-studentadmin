@@ -52,9 +52,10 @@ function handleSubmit() {
 .login-container {
   background-color: rgba(255, 255, 255, 0.8); 
   padding: 50px;
-  border-radius: 5px; 
+  border-radius: 50px; 
   max-width: 400px; 
-  margin: 0 auto; 
+
+  margin: auto; 
   
 }
 
