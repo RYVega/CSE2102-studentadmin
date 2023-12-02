@@ -10,6 +10,8 @@ def lambda_handler(event, context):
             return add_course(event, context)
         elif operation == 'query_course':
             return query_course(event, context)
+        elif operation == 'query_student':
+            return query_student(event, context)
         elif operation == 'delete_course':
             return delete_course(event, context)
         elif operation == 'update_course':
@@ -255,6 +257,31 @@ def delete_profile(event, context):
             TableName='Profiles',
             Key={'peoplesoftID': {'N': event["peoplesoftID"]}}
         )
+        return response
+    except Exception as e:
+        print(f"Error: {e}")
+        return {
+            'status code': 500,
+            'body': 'Internal Server Error'
+        }
+
+def query_student(event, context):
+    try:
+        data = client.query(
+            TableName='Profiles',
+            IndexName='peoplesoftID-index',
+            KeyConditionExpression='#peoplesoftID = :value',
+            ExpressionAttributeValues={':value': {'N': event["peoplesoftID"]}},
+            ExpressionAttributeNames={'#peoplesoftID': 'peoplesoftID'}
+        )
+        response = {
+            'statusCode': 200,
+            'body': json.dumps(data),
+            'headers': {
+                'Content-Type': 'application/json',
+                'Access-Control-Allow-Origin': '*'
+            },
+        }
         return response
     except Exception as e:
         print(f"Error: {e}")
