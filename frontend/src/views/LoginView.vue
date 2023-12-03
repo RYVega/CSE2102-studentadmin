@@ -3,8 +3,8 @@
         <div class="login-container">
             <form name="login-form" @submit.prevent="handleSubmit">
             <div class="mb-3">
-                <label for="username">NetID: </label>
-                <input id="username" v-model="netID" type="text" />
+                <label for="username">PeopleSoftID: </label>
+                <input id="username" v-model="peoplesoft" type="text" />
             </div>
             <div class="mb-3">
                 <label for="password">Password: </label>
@@ -23,22 +23,56 @@
 import { useRouter } from 'vue-router';
 
 const router = useRouter();
-let netID = '';
+let peoplesoft = '';
 let password = '';
 
-function handleSubmit() {
-  const constantNetID = 'ABC12345';
-  const constantPassword = '123456';
-
-  if (netID === constantNetID && password === constantPassword) {
-    router.push('/Husky37');
-  } else {
-    console.error('Authentication failed. Incorrect NetID or password.');
-  }
+function convertDynamoDBData(data) {
+  return Object.entries(data).reduce((obj, [key, value]) => {
+    const dataType = Object.keys(value)[0];
+    obj[key] = value[dataType];
+    return obj;
+  }, {});
 }
+
+function handleSubmit() {
+    const uri = 'https://8ip466ik32.execute-api.us-east-1.amazonaws.com/API';
+  
+    const headers = {
+      'Content-Type': 'application/json',
+      'x-amz-docs-region': 'us-east-1'
+    };
+  
+    const para = {
+    "operation": "query_profile",
+    "peoplesoftID": peoplesoft
+}
+  
+    fetch(uri, {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify(para)
+    })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      return response.json();
+    })
+    .then(data => {
+      const items = data.Items.map(convertDynamoDBData);
+      if ((items[0].password) === password){
+        router.push('/Husky37');
+      }
+      else{
+        alert("Incorrect Password");
+      }
+    })
+    .catch(error => {
+      alert("Incorrect Username");
+      console.error('There was an error!', error);
+    });
+  }
 </script>
-
-
 
 <style scoped>
 .login-page {
@@ -84,7 +118,5 @@ function handleSubmit() {
     background-color:#000E2F;
     color:white;
 }
-
-
 
 </style>
