@@ -46,30 +46,25 @@ export default {
   padding: 1rem;
   text-align: center;
 }
-
 .Profile h2 {
   font-size: 40px;
   margin-bottom: 1rem;
   color: #000E2F;
 }
-
 .table-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   margin-top: 1rem;
 }
-
 table {
   width: 100%;
   border-collapse: collapse;
 }
-
 th, td {
   padding: 0.5rem;
   border: 1px solid #000;
 }
-
 th {
   background-color: #000E2F;
   color: #FFF;
