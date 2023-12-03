@@ -21,10 +21,13 @@
 
 <script setup>
 import { useRouter } from 'vue-router';
+import store from '@/store';
 
 const router = useRouter();
 let peoplesoft = '';
 let password = '';
+
+store.commit('setProfile', { name: 'John Doe', permissions: '1', email: '', password: '', netId: '', peopleSoftId: '502', classes: []});
 
 function convertDynamoDBData(data) {
   return Object.entries(data).reduce((obj, [key, value]) => {
@@ -46,7 +49,7 @@ function handleSubmit() {
     "operation": "query_profile",
     "peoplesoftID": peoplesoft
 }
-  
+    let self = this;
     fetch(uri, {
       method: 'POST',
       headers: headers,
@@ -61,6 +64,7 @@ function handleSubmit() {
     .then(data => {
       const items = data.Items.map(convertDynamoDBData);
       if ((items[0].password) === password){
+        store.commit('setProfile', items[0]);
         router.push('/Husky37');
       }
       else{
