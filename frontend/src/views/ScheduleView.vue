@@ -151,25 +151,30 @@ export default {
   text-align: center;
   overflow-x: auto;
 }
+
 .schedule h2 {
   font-size: 40px;
   margin-bottom: 1rem;
   color: #000E2F;
 }
+
 /* Styling for table cells */
 .schedule .table-container {
   max-width: 100%;
 }
+
 .schedule table {
   border-collapse: collapse;
   width: 100%;
   table-layout: fixed;
 }
+
 .schedule table td, .schedule table th {
   border: 1px solid #000;
   padding: 8px;
   width: calc(100% / 8);
 }
+
 .sunday-fix {
   width: calc(100% / 8);
 }

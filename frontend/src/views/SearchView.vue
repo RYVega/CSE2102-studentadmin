@@ -275,38 +275,4 @@ th, td {
   padding: 0.5rem;
   border: 1px solid #000;
 }
-th {
-  background-color: #000E2F;
-  color: #FFF;
-}
-.button-container {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 20px; /* Add this line */
-}
-.button {
-  font-size: 20px;
-  border-radius: 5px;
-  padding: 20px;
-  background-color:#000E2F;
-  color:white;
-  margin-right: 10px;
-  margin-left: 10px;
-  border: 2px solid black;
-}
-
-.buttonsec {
-  font-size: 20px;
-  border-radius: 2px;
-  padding: 10px;
-  background-color:#000E2F;
-  color:white;
-  margin-right: 10px;
-  margin-left: 10px;
-  border: 2px solid black;
-  margin-bottom: 10px;
-
-}
-
 </style>
