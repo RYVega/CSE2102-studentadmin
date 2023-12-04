@@ -1,109 +1,312 @@
 <template>
-  <main class="fetch">
-    <h2>Courses Available</h2>
-    <p>Select a course subject to see the classes and sections available:</p>
-    <label>
-      Course Subjects:
-      <select name="type" id="type" v-model="selectedSubject">
-        <option
-          v-for="subject in CourseSubjects"
-          :key="subject"
-          :value="subject"
-        >
-          {{ subject }}
-        </option>
-      </select>
-    </label>
-    <table>
-      <thead>
-        <tr>
-          <th>Class</th>
-          <th>Class section available</th>
-          <th>Timeslot</th>
-        </tr>
-      </thead>
+  <div class="Profile">
+    <h2>Course Search</h2>
+    <input id="searchBar" v-model="searchQuery" type="text" placeholder="Search..." />
+    <button class="buttonmain" @click="handleSearch">Search</button>
+      <table>
+        <tbody>
+          <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Sections, Dates and Time</th>
+            <th>Teachers</th>
+            <th>Students</th>
+          </tr>
+          <tr v-for="(item, index) in items" :key="index">
+            <td>{{ item.name }}</td>
+            <td>{{ item.description }}</td>
+            <td>{{ item.secdatetime }}</td>
+            <td>{{ item.teachers }}</td>
+            <td>{{ item.students }}</td>
+          </tr>
+        </tbody> 
+      </table>
+      <table>
       <tbody>
-        <tr v-for="(course, index) in courses" :key="index">
-          <td>{{ course.class }}</td>
-          <td>{{ course.section }}</td>
-          <td>{{ course.timeslot }}</td>
+        <tr>
+          <th>Student PeopleSoftID</th>
+          <th>Course Name</th>
+        </tr>
+        <tr>
+          <td><input id="peoplesoft" type="text" v-model="peoplesoft" placeholder="7 Digit ID..." /></td>
+          <td><input id="courseName" type="text" v-model="courseName" placeholder="Name of Course"/></td>
+        </tr>
+     </tbody>
+    </table>
+  <button class="buttonsec" @click="addStudentToCourse">Add Student to Course</button>
+  <button class="buttonsec" @click="deleteStudentFromCourse">Delete Student from Course</button>
+
+    <table>
+      <tbody>
+        <tr>
+          <th>Course Name</th>
+          <th>Description</th>
+          <th>Section, Date, Time</th>  
+        </tr>
+        <tr>
+          <td><input id="newCourseName" type="text" v-model="newCourseName" placeholder="Required"/></td>
+          <td><input id="description" type="text" v-model="description" placeholder="Description of new course"/></td>
+          <td><input id="secdatetime" type="text" v-model="secdatetime" placeholder="1.M@10:11,Th@10:11"/></td>
         </tr>
       </tbody>
     </table>
-  </main>
+    <button class="buttonsec" @click="addCourse">Add/Update Course</button>
+    <button class="buttonsec" @click="deleteCourse">Delete Course</button>
+    </div>
 </template>
 
-<script setup>
-import { ref, watch } from 'vue';
-const CourseSubjects = ['CSE', 'MATH', 'ENGL', 'HIST', 'CHEM', 'OPIM'];
-const selectedSubject = ref(CourseSubjects[0]);
-// this adds the course data for the classes
-const coursesData = {
-  CSE: [
-    { class: 'CSE1010', section: 'Section 1', timeslot: 'Mon Wed: 1-2:15pm' },
-    { class: 'CSE2050', section: 'Section 2', timeslot: 'Mon Wed: 2:30-3:45pm' },
-    { class: 'CSE2102', section: 'Section 3', timeslot: 'Mon Wed: 4-5:15pm' },
-  ],
-  MATH: [
-    { class: 'MATH1030Q', section: 'Section 1', timeslot: 'Tues Thurs: 1-2:15pm' },
-    { class: 'MATH1060Q', section: 'Section 2', timeslot: 'Tues Thurs: 2:30-3:45pm' },
-    { class: 'MATH1151Q', section: 'Section 3', timeslot: 'Tues Thurs: 4-5:15pm' },
-  ],
-  ENGL: [
-    { class: 'ENGL2100', section: 'Section 1', timeslot: 'Friday: 8-11am' },
-    { class: 'ENGL2201', section: 'Section 2', timeslot: 'Friday: 12-3pm' },
-    { class: 'ENGL3303', section: 'Section 3', timeslot: 'Friday: 4-7pm' },
-  ],
-  HIST: [
-    { class: 'HIST2020', section: 'Section 1', timeslot: 'Tues: 1- 4pm' },
-    { class: 'HIST2470', section: 'Section 2', timeslot: 'Tues: 4:30-7:30pm' },
-    { class: 'HIST3400', section: 'Section 3', timeslot: 'Tues: 9am-12pm' },
-  ],
-  CHEM: [
-    { class: 'CHEM2443', section: 'Section 1', timeslot: 'Mon Wed: 8-9:15am, Fri: 12-12:50pm' },
-    { class: 'CHEM2444', section: 'Section 2', timeslot: 'Mon Wed: 9:30-10:15am, Fri: 1-1:50pm'},
-    { class: 'CHEM2445', section: 'Section 3', timeslot: 'Mon Wed: 10:30-11:45am, Fri: 2-2:50pm' },
-  ],
-  OPIM: [
-    { class: 'OPIM3103', section: 'Section 1', timeslot: 'Mon Wed: 3-4:15pm' },
-    { class: 'OPIM3104', section: 'Section 2', timeslot: 'Mon Wed: 4:30-5:45pm' },
-    { class: 'OPIM3401', section: 'Section 3', timeslot: 'Mon Wed: 6-7:15pm' },
-  ],
+<script>
+export default {
+  data() {
+    return {
+      items: [],
+      // Other data properties
+    };
+  },
+  methods: {
+    handleSearch() {
+      const uri = 'https://8ip466ik32.execute-api.us-east-1.amazonaws.com/API';
+      
+      const headers = {
+        'Content-Type': 'application/json',
+        'x-amz-docs-region': 'us-east-1'
+      };
+  
+      const para = {
+      "operation": "query_course",
+      "name": this.searchQuery
+      } 
+      fetch(uri, {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify(para)
+      })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then(data => {
+        if (data.Items.length == 0) {
+          alert("Course Not Found");
+          return;
+        }
+        alert("Course Found");
+        this.items = data.Items.map(item => ({
+        name: item.name.S,
+        description: item.description.S,
+        secdatetime: item.secdatetime.SS,
+        teachers: item.teachers.NS,
+        students: item.students.NS
+    // Other properties
+      }));
+  
+      })
+      .catch(error => {
+        alert("Something went wrong");
+      });
+    },
+    addStudentToCourse() {
+      const uri = 'https://8ip466ik32.execute-api.us-east-1.amazonaws.com/API';
+  
+      const headers = {
+        'Content-Type': 'application/json',
+        'x-amz-docs-region': 'us-east-1'
+      };
+
+      const para = {
+      "operation": "add_student_course",
+      "peoplesoftID": this.peoplesoft,
+      "name": this.courseName
+      } 
+      fetch(uri, {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify(para)
+      })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+      })
+      .then(data => {
+        alert("Student Added to Course");
+      })
+      .catch(error => {
+        alert("Something went wrong");
+      });
+    },
+    deleteStudentFromCourse() {
+      const uri = 'https://8ip466ik32.execute-api.us-east-1.amazonaws.com/API';
+  
+      const headers = {
+        'Content-Type': 'application/json',
+        'x-amz-docs-region': 'us-east-1'
+      };
+  
+      const para = {
+      "operation": "delete_student_course",
+      "peoplesoftID": this.peoplesoft,
+      "name": this.courseName
+      } 
+      fetch(uri, {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify(para)
+      })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+      })
+      .then(data => {
+        alert("Student Deleted from Course");
+      })
+      .catch(error => {
+        alert("Something went wrong");
+      });    },
+    addCourse() {
+      const uri = 'https://8ip466ik32.execute-api.us-east-1.amazonaws.com/API';
+      
+      const headers = {
+        'Content-Type': 'application/json',
+        'x-amz-docs-region': 'us-east-1'
+      };
+      const para = {
+        "operation": "add_course",
+        "name": this.newCourseName,
+        "description": this.description,
+        "secdatetime": [this.secdatetime],
+        "teachers": ["0"],
+        "students": ["0"] 
+      } 
+      fetch(uri, {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify(para)
+      })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+      })
+      .then(data => {
+        alert("Course Added to Catalog");
+      })
+      .catch(error => {
+        alert("Something went wrong");
+      });
+    },
+    deleteCourse() {
+      const uri = 'https://8ip466ik32.execute-api.us-east-1.amazonaws.com/API';
+      
+      const headers = {
+        'Content-Type': 'application/json',
+        'x-amz-docs-region': 'us-east-1'
+      };
+
+      const para = {
+      "operation": "delete_course",
+      "name": this.newCourseName
+      } 
+      fetch(uri, {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify(para)
+      })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+      })
+      .then(data => {
+        alert("Course Deleted from Catalog");
+      })
+      .catch(error => {
+        alert("Something went wrong");
+      });
+    },
+    // Your other methods
+  }
 };
-const courses = ref(coursesData[selectedSubject.value] || []);
-// Watches the changes when user selects a different course subject and adjusts the table accordingly
-watch(selectedSubject, () => {
-  courses.value = coursesData[selectedSubject.value] || [];
-});
 </script>
 
-<style>
-/* add padding around the page */
-.fetch {
+<style scoped>
+
+.buttonmain {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  font-size: 18px;
+  margin-top: 10px;
+  border: 3px solid black; /* Add this line */
+  margin-bottom: 20px; /* Add this line */
+}
+
+#searchBar {
+  width: 100%;
+  padding: 20px;
+  font-size: 24px;
+  border: 3px solid black;
+}
+.Profile {
   padding: 1rem;
+  text-align: center;
 }
-/* make the heading font larger and add spacing below */
-.fetch h2 {
-  font-size: 1.5rem;
-  margin-bottom: 2rem;
-}
-/* add spacing below the text */
-.fetch p {
+.Profile h2 {
+  font-size: 40px;
   margin-bottom: 1rem;
+  color: #000E2F;
 }
-/* add borders to the table and its top row */
-.fetch table,
-.fetch thead {
-  border: 1px solid #d9d9d9;
+.table-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1rem;
 }
-/* setup the spacing and the text alignment of the table headers and table cells */
-.fetch :is(th, td) {
-  text-align: left;
-  padding: 0.25rem 0.75rem;
-  min-width: 10rem;
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  border: 2px solid black;
 }
-/* make even numbered rows an off-white color to make the table more legible */
-.fetch tr:nth-child(even) {
-  background-color: #f9f9f9;
+th, td {
+  padding: 0.5rem;
+  border: 1px solid #000;
 }
+th {
+  background-color: #000E2F;
+  color: #FFF;
+}
+.button-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px; /* Add this line */
+}
+.button {
+  font-size: 20px;
+  border-radius: 5px;
+  padding: 20px;
+  background-color:#000E2F;
+  color:white;
+  margin-right: 10px;
+  margin-left: 10px;
+  border: 2px solid black;
+}
+
+.buttonsec {
+  font-size: 20px;
+  border-radius: 2px;
+  padding: 10px;
+  background-color:#000E2F;
+  color:white;
+  margin-right: 10px;
+  margin-left: 10px;
+  border: 2px solid black;
+  margin-bottom: 10px;
+
+}
+
 </style>

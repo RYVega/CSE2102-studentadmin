@@ -64,6 +64,7 @@ function handleSubmit() {
     .then(data => {
       const items = data.Items.map(convertDynamoDBData);
       if ((items[0].password) === password){
+        alert("Login Successful")
         store.commit('setProfile', items[0]);
         router.push('/Husky37');
       }

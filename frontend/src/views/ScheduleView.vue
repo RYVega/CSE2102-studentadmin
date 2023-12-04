@@ -1,6 +1,7 @@
 <template>
   <div class="schedule">
     <h2>Schedule</h2>
+    <p v-if="profile">{{ profile && profile.username }}'s Schedule</p>
     <div class="table-container">
       <table>
         <thead>
@@ -23,6 +24,8 @@
 </template>
 
 <script>
+import { mapState } from 'vuex';
+
 export default {
   name: 'ScheduleView',
   data() {
@@ -39,6 +42,105 @@ export default {
         Sunday: {},
       },
     };
+  },
+  computed: {
+    ...mapState(['profile']),
+  },
+  mounted() {
+  function convertDynamoDBData(data) {
+    return Object.entries(data).reduce((obj, [key, value]) => {
+      const dataType = Object.keys(value)[0];
+      obj[key] = value[dataType];
+      return obj;
+    }, {});
+  }
+
+  for(let course in this.profile.courses){
+    const uri = 'https://8ip466ik32.execute-api.us-east-1.amazonaws.com/API';
+  
+    const headers = {
+      'Content-Type': 'application/json',
+      'x-amz-docs-region': 'us-east-1'
+    };
+    
+
+    const propername = this.profile.courses[course].substring(0, this.profile.courses[course].indexOf("."));
+    const sec = (this.profile.courses[course].split('.')[1]) - 1;
+
+    const para = {
+    "operation": "query_course",
+    "name": propername
+    }
+    fetch(uri, {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify(para)
+    })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      return response.json();
+    })
+    .then(data => {
+      const items = data.Items.map(convertDynamoDBData);
+
+      const daysetup = (items[0].secdatetime[sec]).substring(2);
+      const dayclass = daysetup.split(",");
+      for (course in dayclass){
+        const firstChar = dayclass[course][0];
+        const secondChar = dayclass[course][1];
+
+        let day = '';
+        if(firstChar == 'M'){
+          day = "Monday"
+        } else if(firstChar == 'W'){
+          day = "Wednesday"
+        } else if(firstChar == 'F'){
+          day = "Friday"
+        } else if(firstChar == 'T'){
+          if(secondChar == 'h'){
+            day = "Thursday"
+          } else if(secondChar == 'u'){
+            day = "Tuesday"
+          }
+        } else if(secondChar == 'u'){
+          day = "Sunday"
+        } else {
+          day = "Saturday"
+        }
+
+        const fulltime = dayclass[course].split('@')[1]
+        let starttime = parseInt(fulltime.split(':')[0]);
+        let endtime = parseInt(fulltime.split(':')[1]) + 1;
+        let end;
+        if (starttime == 8 || starttime == 9 || starttime == 10 || starttime == 11){
+          end = ":00am";
+        } else {
+          end = ":00pm";
+        }
+
+        while(starttime != endtime){
+          if(this.schedule[day][starttime.toString() + end]) {
+            alert("Schedule Conflict at " + day + " " + starttime.toString() + end + " for " + propername);
+            this.schedule[day][starttime.toString() + end] = 'Conflict';
+            break;
+          }
+          this.schedule[day][starttime.toString() + end] = propername;
+          if(starttime == 11){
+            end = ":00pm"
+          }
+          if(starttime == 12){
+            starttime = 0;
+          }
+        starttime++;
+        }
+      }  
+    })
+    .catch(error => {
+      alert("Something went wrong");
+    });
+  }
   },
 };
 </script>

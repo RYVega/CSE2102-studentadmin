@@ -31,7 +31,9 @@
           </tr>
         </tbody>
       </table>
-      <p v-if="role === 'Admin'">Your role is: {{ role }}, As an admin you can add and delete profiles. Deleting Profiles only requries PeopleSoftID</p>
+      <p v-if="role === 'Admin'">Your role is: {{ role }}, As an admin you can add and delete profiles.<br>
+        When Updating your own profile please note that changes will not be visible until you next login.<br>
+        Deleting Profiles only requires PeopleSoftID</p>
       <table v-if="role === 'Admin'">
         <tbody>
           <tr>
@@ -185,7 +187,7 @@ export default {
         alert("Something went wrong");
       });
       }
-    },
+    }
   };
 </script>
 
