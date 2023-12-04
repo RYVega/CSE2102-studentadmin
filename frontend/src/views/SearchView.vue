@@ -106,4 +106,5 @@ watch(selectedSubject, () => {
 .fetch tr:nth-child(even) {
   background-color: #f9f9f9;
 }
+
 </style>

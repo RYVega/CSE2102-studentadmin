@@ -1,7 +1,7 @@
 <template>
   <main class="home">
     <h2 style="font-size: 32px; font-family: Arial, sans-serif;">Hello Students!</h2>
-    <p><br><br>Welcome to the new student admin. Here you will be able to register for classes,
+    <p><br><br>Welcome to the new student admin. Here you will be able to register for classes.
       </p>
       <p>Feel free to explore the different features and functionalities of the student admin.</p>
   </main>
