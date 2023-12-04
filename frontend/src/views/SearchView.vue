@@ -275,4 +275,23 @@ th, td {
   padding: 0.5rem;
   border: 1px solid #000;
 }
+/* setup the spacing and the text alignment of the table headers and table cells */
+.fetch :is(th, td) {
+  text-align: left;
+  padding: 0.25rem 0.75rem;
+  min-width: 10rem;
+}
+/* make even numbered rows an off-white color to make the table more legible */
+.fetch tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.buttonsec {
+  display: inline-block; /* Change from block to inline-block */
+  width: auto; /* Adjust as needed */
+  padding: 5px; /* Adjust as needed */
+  font-size: 18px;
+  margin: 10px; /* Add some margin to separate the buttons */
+  border: 3px solid black;
+}
 </style>
